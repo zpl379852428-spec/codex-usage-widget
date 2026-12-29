@@ -272,7 +272,7 @@ final class Capsule: NSView {
         let outline = NSBezierPath(roundedRect:bounds.insetBy(dx:0.5,dy:0.5),xRadius:65,yRadius:65)
         outline.addClip()
         NSGradient(colors:[color(0x24342f),color(0x101b19),color(0x081211),color(0x06372b)])?.draw(in:bounds,angle:90)
-        NSGradient(colors:[color(0x9fffe4),color(0x09be84),color(0x036744,0.52),color(0x036744,0)])?.draw(from:NSPoint(x:65,y:249),startingRadius:0,to:NSPoint(x:65,y:249),endingRadius:75,options:[])
+        NSGradient(colors:[color(0x9fffe4),color(0x09be84),color(0x036744,0.52),color(0x036744,0)])?.draw(in:NSRect(x:-10,y:174,width:150,height:150),relativeCenterPosition:.zero)
         color(0x92e8c6,0.42).setStroke(); outline.stroke()
         let r = reading
         let white = issue == nil ? 0xf4fff8 : 0x9aafa6
@@ -382,7 +382,8 @@ final class Controller: NSObject, NSApplicationDelegate {
         if !window.setFrameUsingName("UsagePosition") || !NSScreen.screens.contains(where: { $0.visibleFrame.contains(window.frame) }) { reset() }
         window.setFrameAutosaveName("UsagePosition")
         statusItem = NSStatusBar.system.statusItem(withLength:NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName:"gauge",accessibilityDescription:"Codex Usage Widget")
+        statusItem.button?.image = NSImage(systemSymbolName:"gauge.medium",accessibilityDescription:"Codex Usage Widget")
+        if statusItem.button?.image == nil { statusItem.button?.title = "◔" }
         statusItem.button?.target = self; statusItem.button?.action = #selector(openMenu)
         view.onRefresh = { [weak self] manual in self?.refresh(manual) }
         view.onReset = { [weak self] in self?.reset() }
