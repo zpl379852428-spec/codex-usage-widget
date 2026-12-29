@@ -42,6 +42,20 @@ func codexReading(_ result: JSON) throws -> Reading {
     return reading
 }
 
+func codexBinary() -> URL? {
+    if CommandLine.arguments.contains("--client-check") { return URL(fileURLWithPath:"dist/fixture/codex") }
+    let user = FileManager.default.homeDirectoryForCurrentUser.path
+    var candidates = ["/Applications/Codex.app", user + "/Applications/Codex.app",
+                      "/Applications/ChatGPT.app", user + "/Applications/ChatGPT.app"]
+        .map { $0 + "/Contents/Resources/codex" }
+    candidates += ["/opt/homebrew/bin/codex", "/usr/local/bin/codex", user + "/.local/bin/codex",
+                   user + "/.npm-global/bin/codex", user + "/.volta/bin/codex"]
+    if let path = ProcessInfo.processInfo.environment["PATH"] {
+        candidates += path.split(separator: ":").filter { $0.first == "/" }.map { String($0) + "/codex" }
+    }
+    return candidates.first(where: { FileManager.default.isExecutableFile(atPath: $0) }).map { URL(fileURLWithPath: $0) }
+}
+
 // The app server speaks newline-delimited JSON. Read only the reply matching our request.
 final class CodexClient {
     private var authStamp: Date?
