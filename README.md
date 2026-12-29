@@ -4,7 +4,7 @@ Track Codex quota on Windows or macOS. The widget automatically switches between
 
 **[Windows ZIP](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.9.0/CodexUsageWidget-v1.9.0-Windows.zip)**  ·  **[macOS ZIP (Apple silicon + Intel)](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.9.0/CodexUsageWidget-v1.9.0-macOS.zip)**  ·  [SHA-256 checksums](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.9.0/SHA256SUMS.txt)
 
-[v1.9.0 release notes](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.9.0) · [Previous release](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.8.0) · [Mac source](macos)
+[v1.9.0 release notes](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.9.0) · [Mac source](macos)
 
 ### Codex · Pro
 
@@ -45,7 +45,7 @@ Choose the **Windows ZIP** or **macOS ZIP** above. GitHub's automatic source arc
 | Switch languages | Right-click → **语言 / Language** → **English** or **简体中文**. | Right-click or use the menu bar icon → **English** or **简体中文**. |
 | Switch providers | Click the name at the top, then pick a model group from the same menu. | Click the top label or menu bar icon and choose a provider and model group. |
 
-Both apps remember your language. Fresh installs use the system language where available. Windows upgrades from v1.7 keep the original Chinese interface until you change it.
+Both apps remember your language. Fresh installs use the system language where available. Upgrades keep your saved preferences.
 
 The Windows executable is unsigned. The Mac app has an ad hoc signature and is not notarized by Apple. macOS may request approval on first launch. You can also build the Mac app from the source below.
 
