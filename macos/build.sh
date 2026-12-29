@@ -10,7 +10,8 @@ for arch in arm64 x86_64; do
 done
 bin="$app/Contents/MacOS/UsageWidget"
 lipo -create dist/widget-arm64 dist/widget-x86_64 -output "$bin"
-lipo -verify_arch arm64 x86_64 "$bin"
+lipo "$bin" -verify_arch arm64 x86_64
+lipo -info "$bin"
 codesign --force --sign - "$bin"
 "$bin" --check
 cat > dist/fixture/codex <<'EOF'
