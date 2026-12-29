@@ -1,0 +1,59 @@
+name: Build macOS widget
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'macos/**'
+      - 'release/v1.8.0.md'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile both architectures and run the app checks
+        run: bash macos/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macOS-universal
+          path: dist/CodexUsageWidget-v1.8.0-macOS.zip
+          if-no-files-found: error
+      - id: ready
+        run: |
+          if test -f release/v1.8.0.md; then
+            echo "publish=yes" >> "$GITHUB_OUTPUT"
+          fi
+    outputs:
+      publish: ${{ steps.ready.outputs.publish }}
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.publish == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: macOS-universal
+          path: dist
+      - name: Publish verified packages once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if gh release view v1.8.0 >/dev/null 2>&1; then exit 0; fi
+          cp downloads/CodexUsageWidget-v1.8.0-Windows.zip dist/
+          (cd dist && sha256sum *.zip > SHA256SUMS.txt && unzip -t CodexUsageWidget-v1.8.0-Windows.zip && unzip -t CodexUsageWidget-v1.8.0-macOS.zip)
+          gh release create v1.8.0 --target "$GITHUB_SHA" --title "Codex Usage Widget v1.8.0 for Windows and macOS" --notes-file release/v1.8.0.md dist/*.zip dist/SHA256SUMS.txt
