@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - 'macos/**'
-      - 'release/v1.8.0.md'
+      - 'release/v1.9.0.md'
 
 permissions:
   contents: read
@@ -23,11 +23,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: macOS-universal
-          path: dist/CodexUsageWidget-v1.8.0-macOS.zip
+          path: dist/CodexUsageWidget-v1.9.0-macOS.zip
           if-no-files-found: error
       - id: ready
         run: |
-          if test -f release/v1.8.0.md; then
+          if test -f release/v1.9.0.md; then
             echo "publish=yes" >> "$GITHUB_OUTPUT"
           fi
     outputs:
@@ -53,8 +53,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          if gh release view v1.8.0 >/dev/null 2>&1; then exit 0; fi
-          cp downloads/CodexUsageWidget-v1.8.0-Windows.zip dist/
-          echo "edd8682c4a15a36b6d1e349f6a08a4f3ee14bdf3363d9ce2055ca88cc508faad  dist/CodexUsageWidget-v1.8.0-Windows.zip" | sha256sum -c -
-          (cd dist && sha256sum *.zip > SHA256SUMS.txt && unzip -t CodexUsageWidget-v1.8.0-Windows.zip && unzip -t CodexUsageWidget-v1.8.0-macOS.zip)
-          gh release create v1.8.0 --target "$GITHUB_SHA" --title "Codex Usage Widget v1.8.0 for Windows and macOS" --notes-file release/v1.8.0.md dist/*.zip dist/SHA256SUMS.txt
+          if gh release view v1.9.0 >/dev/null 2>&1; then exit 0; fi
+          cp downloads/CodexUsageWidget-v1.9.0-Windows.zip dist/
+          sha256sum -c release/windows-v1.9.0.sha256
+          (cd dist && sha256sum *.zip > SHA256SUMS.txt && unzip -t CodexUsageWidget-v1.9.0-Windows.zip && unzip -t CodexUsageWidget-v1.9.0-macOS.zip)
+          gh release create v1.9.0 --target "$GITHUB_SHA" --title "Codex Usage Widget v1.9.0 for Windows and macOS" --notes-file release/v1.9.0.md dist/*.zip dist/SHA256SUMS.txt

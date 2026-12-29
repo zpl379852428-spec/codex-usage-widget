@@ -18,11 +18,14 @@ cat > dist/fixture/codex <<'EOF'
 #!/bin/bash
 set -eu
 [[ "$1" == "app-server" ]]
+plan=pro
 while IFS= read -r req; do
   case "$req" in
     *'"initialize"'*) echo '{"id":1,"result":{}}' ;;
     *'"initialized"'*) ;;
-    *rateLimits*) echo '{"id":2,"result":{"rateLimits":{"primary":{"usedPercent":32,"windowDurationMins":10080}}}}' ;;
+    *rateLimits*)
+      echo '{"id":2,"result":{"rateLimits":{"planType":"'"$plan"'","primary":{"usedPercent":17,"windowDurationMins":300},"secondary":{"usedPercent":32,"windowDurationMins":10080}}}}'
+      plan=plus ;;
     *) exit 1 ;;
   esac
 done
@@ -38,5 +41,5 @@ done
 iconutil -c icns dist/Widget.iconset -o "$app/Contents/Resources/Widget.icns"
 codesign --force --sign - --identifier io.github.zpl379852428-spec.codexusage "$app"
 codesign --verify --deep --strict --verbose=2 "$app"
-ditto -c -k --keepParent "$app" dist/CodexUsageWidget-v1.8.0-macOS.zip
-unzip -t dist/CodexUsageWidget-v1.8.0-macOS.zip
+ditto -c -k --keepParent "$app" dist/CodexUsageWidget-v1.9.0-macOS.zip
+unzip -t dist/CodexUsageWidget-v1.9.0-macOS.zip
