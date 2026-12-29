@@ -2,9 +2,9 @@
 
 A compact Windows desktop widget for checking your remaining weekly Codex allowance and the next reset time. Switch to Antigravity Desktop to see limits by model group.
 
-**[Download v1.7.0 for Windows (ZIP)](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.7.0/CodexUsageWidget-v1.7.0-Windows.zip)** · [Release notes](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.7.0)
+**[Download v1.7.0 for Windows (ZIP)](https://github.com/zpl379852428-spec/codex-usage-widget/raw/refs/heads/main/downloads/CodexUsageWidget-v1.7.0-Windows.zip)** · [Release notes](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.7.0)
 
-The ZIP contains `CodexUsageWidget.exe` and an English quick-start guide. The executable is unsigned. This repository distributes the Windows application and documentation. GitHub's automatic source archives contain only the repository files.
+The ZIP contains `CodexUsageWidget.exe` and an English quick-start guide. The executable is unsigned. This repository distributes the Windows application and documentation. Use the download link above for the ready-to-run package.
 
 ## Getting started
 
