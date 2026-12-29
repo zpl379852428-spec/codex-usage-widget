@@ -1,6 +1,7 @@
 import AppKit
 import ApplicationServices
 import Foundation
+import Darwin
 
 typealias JSON = [String: Any]
 enum Issue: Error { case missing, login, noQuota, offline, permission, openApp, openUsage }
@@ -71,9 +72,15 @@ final class CodexClient {
                 if ["login", "log in", "sign in", "authenticat", "401", "signed in", "logged in"].contains(where: error.lowercased().contains) { throw Issue.login }
                 throw Issue.offline
             }
-            guard buffer.count < 4_194_304, let chunk = try output.fileHandleForReading.read(upToCount: 65536),
-                  !chunk.isEmpty else { throw Issue.offline }
-            buffer.append(chunk)
+            // Read just the available bytes. A persistent server does not close stdout after a reply.
+            guard buffer.count < 4_194_304 else { throw Issue.offline }
+            var chunk = [UInt8](repeating: 0, count: 16384)
+            let count = chunk.withUnsafeMutableBytes { bytes in
+                Darwin.read(output.fileHandleForReading.fileDescriptor, bytes.baseAddress!, bytes.count)
+            }
+            if count < 0 && errno == EINTR { continue }
+            guard count > 0 else { throw Issue.offline }
+            buffer.append(contentsOf: chunk.prefix(count))
         }
     }
 
