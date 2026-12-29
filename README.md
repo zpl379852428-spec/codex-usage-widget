@@ -1,12 +1,12 @@
 # Codex Usage Widget
 
-See how much of your weekly Codex quota is left and when it resets. Switch to Antigravity Desktop to check five-hour and weekly limits for Gemini or Claude / GPT.
+Track Codex quota on Windows or macOS. The widget automatically switches between the Pro weekly view and the Plus five-hour and weekly view. Switch to Antigravity Desktop to check five-hour and weekly limits for Gemini or Claude / GPT.
 
-**[Windows ZIP](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.8.0/CodexUsageWidget-v1.8.0-Windows.zip)**  ·  **[macOS ZIP (Apple silicon + Intel)](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.8.0/CodexUsageWidget-v1.8.0-macOS.zip)**  ·  [SHA-256 checksums](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.8.0/SHA256SUMS.txt)
+**[Windows ZIP](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.9.0/CodexUsageWidget-v1.9.0-Windows.zip)**  ·  **[macOS ZIP (Apple silicon + Intel)](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.9.0/CodexUsageWidget-v1.9.0-macOS.zip)**  ·  [SHA-256 checksums](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.9.0/SHA256SUMS.txt)
 
-[v1.8.0 release notes](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.8.0) · [Previous Windows release](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.7.0) · [Mac source](macos)
+[v1.9.0 release notes](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.9.0) · [Previous release](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.8.0) · [Mac source](macos)
 
-### Codex
+### Codex · Pro
 
 <p align="center">
   <img src="assets/codex-en.png" width="28%" alt="English Codex widget with 68% of the weekly quota remaining">
@@ -15,6 +15,15 @@ See how much of your weekly Codex quota is left and when it resets. Switch to An
 </p>
 
 <p align="center"><em>Windows previews with sample data. The ring turns amber at 25% remaining and red at 10%.</em></p>
+
+### Codex · Plus
+
+<p align="center">
+  <img src="assets/codex-plus-en.png" width="28%" alt="Codex Plus showing 83% left for five hours and 68% left for the week">
+  <img src="assets/codex-plus-zh.png" width="28%" alt="The same Codex Plus allowances in Simplified Chinese">
+</p>
+
+<p align="center"><em>Five-hour quota above, weekly quota below. Sample readings in English and Simplified Chinese.</em></p>
 
 ### Antigravity Desktop
 
@@ -42,9 +51,21 @@ The Windows executable is unsigned. The Mac app has an ad hoc signature and is n
 
 ## Using the widget
 
-- **Codex** — Sign in to Codex. The widget checks your weekly allowance every 30 seconds through the local Codex app server. The reset time uses your local time zone. A dash means the weekly window is unavailable. A reading of 0% means it is exhausted.
+- **Codex** — Sign in to Codex. The widget checks your allowance every 30 seconds through the local Codex app server. Reset times are local. A dash means that period was not returned. A reading of 0% means it is exhausted.
 - **Antigravity Desktop** — Open the model menu → **View Usage** or **Settings → Models & Usage** and keep the percentages visible for a few seconds. The widget reads the displayed values only. Closing the usage view marks the last reading as stale. Refreshing the widget rereads that view without requesting new data from Antigravity.
 - **Controls** — Drag to move, click the circular arrow to refresh, or right-click to pin, reposition or quit. Hover for status details.
+
+### Choose the Codex layout
+
+Click **CODEX** at the top of the widget on either platform. The selection is saved between launches and applies only to Codex.
+
+| Menu option | What you see |
+| --- | --- |
+| **Auto by plan** (default) | Pro shows weekly quota and its reset time. Plus shows five-hour and weekly quotas. For an unrecognized plan, a five-hour reading enables the dual view. |
+| **Weekly only** | Weekly ring and next reset time. |
+| **5h + weekly** | Five-hour allowance on top, weekly allowance below. Missing values stay blank (—). |
+
+To follow plan changes after choosing a manual layout, select **Auto by plan** again. Use the refresh button after switching accounts.
 
 ### Windows setup
 
@@ -64,22 +85,22 @@ Use the Codex app in Applications or a signed-in Codex CLI in a standard install
 
 Enable **Follow app windows** to show the panel while a supported app is running. The menu bar icon stays available when the panel is hidden. To start the widget at sign-in, add it to Login Items in System Settings.
 
-The Mac build is tested in GitHub Actions using sample data, two local app-server requests and six AppKit renders. Live sign-in and Antigravity access have not been verified on an end user's Mac.
+The Mac build is tested in GitHub Actions using sample data, a simulated Pro-to-Plus account change and eight AppKit renders. Live sign-in and Antigravity access have not been verified on an end user's Mac.
 
 ## Verify and remove
 
-Compare your download with [SHA256SUMS.txt](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.8.0/SHA256SUMS.txt). Run the appropriate command from the download directory.
+Compare your download with [SHA256SUMS.txt](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.9.0/SHA256SUMS.txt). Run the appropriate command from the download directory.
 
 **Windows PowerShell**
 
 ```powershell
-Get-FileHash .\CodexUsageWidget-v1.8.0-Windows.zip -Algorithm SHA256
+Get-FileHash .\CodexUsageWidget-v1.9.0-Windows.zip -Algorithm SHA256
 ```
 
 **macOS Terminal**
 
 ```sh
-shasum -a 256 CodexUsageWidget-v1.8.0-macOS.zip
+shasum -a 256 CodexUsageWidget-v1.9.0-macOS.zip
 ```
 
 To uninstall, remove any startup shortcut or login item, quit the widget and remove the extracted app. Windows preferences are in `%LOCALAPPDATA%\CodexUsageWidget\widget.txt`. macOS uses standard app preferences.
