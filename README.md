@@ -4,6 +4,8 @@ A compact Windows desktop widget for checking your remaining weekly Codex allowa
 
 **[Download v1.7.0 for Windows (ZIP)](https://github.com/zpl379852428-spec/codex-usage-widget/raw/refs/heads/main/downloads/CodexUsageWidget-v1.7.0-Windows.zip)** · [Release notes](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.7.0)
 
+### Codex
+
 <p align="center">
   <img src="assets/codex-68.png" width="28%" alt="Codex widget with a green ring and 68% of the weekly quota remaining">
   <img src="assets/codex-20.png" width="28%" alt="Codex widget with an amber ring and 20% remaining">
@@ -12,6 +14,17 @@ A compact Windows desktop widget for checking your remaining weekly Codex allowa
 
 <p align="center">
   <em>Sample readings in the Simplified Chinese interface. The ring turns amber at 25% remaining and red at 10%.</em>
+</p>
+
+### Antigravity Desktop
+
+<p align="center">
+  <img src="assets/antigravity-gemini.png" width="28%" alt="Gemini with 87% of the five-hour quota and 64% of the weekly quota remaining">
+  <img src="assets/antigravity-claude-gpt.png" width="28%" alt="Claude and GPT with 72% of the five-hour quota and 36% of the weekly quota remaining">
+</p>
+
+<p align="center">
+  <em>Gemini (left) and Claude / GPT (right). Each example shows the five-hour allowance above the weekly allowance.</em>
 </p>
 
 The ZIP contains `CodexUsageWidget.exe` and an English quick-start guide. The executable is unsigned. This repository distributes the Windows application and documentation. Use the download link above for the ready-to-run package.
