@@ -1,80 +1,91 @@
 # Codex Usage Widget
 
-A compact Windows desktop widget for checking your remaining weekly Codex allowance and the next reset time. Switch to Antigravity Desktop to see limits by model group.
+See how much of your weekly Codex quota is left and when it resets. Switch to Antigravity Desktop to check five-hour and weekly limits for Gemini or Claude / GPT.
 
-**[Download v1.7.0 for Windows (ZIP)](https://github.com/zpl379852428-spec/codex-usage-widget/raw/refs/heads/main/downloads/CodexUsageWidget-v1.7.0-Windows.zip)** · [Release notes](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.7.0)
+**[Windows ZIP](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.8.0/CodexUsageWidget-v1.8.0-Windows.zip)**  ·  **[macOS ZIP (Apple silicon + Intel)](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.8.0/CodexUsageWidget-v1.8.0-macOS.zip)**  ·  [SHA-256 checksums](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.8.0/SHA256SUMS.txt)
+
+[v1.8.0 release notes](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.8.0) · [Previous Windows release](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.7.0) · [Mac source](macos)
 
 ### Codex
 
 <p align="center">
-  <img src="assets/codex-68.png" width="28%" alt="Codex widget with a green ring and 68% of the weekly quota remaining">
-  <img src="assets/codex-20.png" width="28%" alt="Codex widget with an amber ring and 20% remaining">
-  <img src="assets/codex-07.png" width="28%" alt="Codex widget with a red ring and 7% remaining">
+  <img src="assets/codex-en.png" width="28%" alt="English Codex widget with 68% of the weekly quota remaining">
+  <img src="assets/codex-20.png" width="28%" alt="Chinese Codex widget with an amber ring and 20% remaining">
+  <img src="assets/codex-07.png" width="28%" alt="Chinese Codex widget with a red ring and 7% remaining">
 </p>
 
-<p align="center">
-  <em>Sample readings in the Simplified Chinese interface. The ring turns amber at 25% remaining and red at 10%.</em>
-</p>
+<p align="center"><em>Windows previews with sample data. The ring turns amber at 25% remaining and red at 10%.</em></p>
 
 ### Antigravity Desktop
 
 <p align="center">
-  <img src="assets/antigravity-gemini.png" width="28%" alt="Gemini with 87% of the five-hour quota and 64% of the weekly quota remaining">
-  <img src="assets/antigravity-claude-gpt.png" width="28%" alt="Claude and GPT with 72% of the five-hour quota and 36% of the weekly quota remaining">
+  <img src="assets/gemini-en.png" width="28%" alt="English Gemini view with 87% remaining for five hours and 64% for the week">
+  <img src="assets/claude-zh.png" width="28%" alt="Chinese Claude / GPT view with 72% remaining for five hours and 36% for the week">
 </p>
 
-<p align="center">
-  <em>Gemini (left) and Claude / GPT (right). Each example shows the five-hour allowance above the weekly allowance.</em>
-</p>
-
-The ZIP contains `CodexUsageWidget.exe` and an English quick-start guide. The executable is unsigned. This repository distributes the Windows application and documentation. Use the download link above for the ready-to-run package.
+<p align="center"><em>Gemini (left) and Claude / GPT (right). The five-hour allowance appears above the weekly allowance.</em></p>
 
 ## Getting started
 
-1. Extract the ZIP to a folder you want to keep. No installer is required.
-2. Open Codex and sign in. The widget needs a compatible `codex.exe` in the desktop app's local installation or on your Windows PATH.
-3. Run `CodexUsageWidget.exe`. The widget opens near the lower-right corner of your desktop on first launch.
+Choose the **Windows ZIP** or **macOS ZIP** above. GitHub's automatic source archives are for development.
 
-**Requirements** — Windows 10 or 11 with .NET Framework 4.8. The widget interface is in Simplified Chinese. This guide is in English.
+| | Windows | macOS |
+| --- | --- | --- |
+| Requirements | Windows 10 or 11 with .NET Framework 4.8 | macOS 13 or later, Apple silicon or Intel |
+| Launch | Extract the ZIP and run `CodexUsageWidget.exe`. | Unzip and move **Codex Usage Widget.app** into Applications. |
+| Switch languages | Right-click → **语言 / Language** → **English** or **简体中文**. | Right-click or use the menu bar icon → **English** or **简体中文**. |
+| Switch providers | Click the name at the top, then pick a model group from the same menu. | Click the top label or menu bar icon and choose a provider and model group. |
+
+Both apps remember your language. Fresh installs use the system language where available. Windows upgrades from v1.7 keep the original Chinese interface until you change it.
+
+The Windows executable is unsigned. The Mac app has an ad hoc signature and is not notarized by Apple. macOS may request approval on first launch. You can also build the Mac app from the source below.
 
 ## Using the widget
 
-- **Codex** — The ring shows the percentage of your weekly allowance **remaining**. The time below it is the next reset in your local time zone. The widget checks every 30 seconds. Click the circular arrow for an immediate check.
-- **Antigravity Desktop** — Click the name at the top to switch providers. Open the model menu in Antigravity and keep **View Usage** visible for a few seconds, or open **Settings → Models & Usage**. Once loaded, use the widget's top menu to switch model groups. The widget reads the percentages visible in the desktop app. Closing the usage view leaves the last reading marked as stale. The refresh button reads the view again without requesting new data from Antigravity.
-- **Window controls** — Drag the widget to move it. Right-click for refresh, always on top, return to the lower-right corner, and exit, in that order. Hover over the status for the last sync time or an error message.
+- **Codex** — Sign in to Codex. The widget checks your weekly allowance every 30 seconds through the local Codex app server. The reset time uses your local time zone. A dash means the weekly window is unavailable. A reading of 0% means it is exhausted.
+- **Antigravity Desktop** — Open the model menu → **View Usage** or **Settings → Models & Usage** and keep the percentages visible for a few seconds. The widget reads the displayed values only. Closing the usage view marks the last reading as stale. Refreshing the widget rereads that view without requesting new data from Antigravity.
+- **Controls** — Drag to move, click the circular arrow to refresh, or right-click to pin, reposition or quit. Hover for status details.
 
-## Optional automatic launch
+### Windows setup
 
-Running the executable directly opens the widget immediately. To have it follow supported desktop windows, create a Windows shortcut to the executable. In **Properties → Target**, append a space and `--watch-codex` after the closing quote. For example, if you extracted it to a folder named Tools on drive D, use
+The app looks for `codex.exe` in the local Codex desktop installation or on PATH. Antigravity support expects the default per-user installation of the desktop app.
+
+To follow supported desktop windows, create a shortcut to the executable. In **Properties → Target**, append a space and `--watch-codex` after the closing quote.
 
 ```text
 "D:\Tools\CodexUsageWidget.exe" --watch-codex
 ```
 
-Run the shortcut once to start the watcher. It opens the widget when it detects a supported Codex or Antigravity Desktop window and closes it after the last supported window closes. The watcher stays in the background. For automatic launch at sign-in, press **Win + R**, enter `shell:startup`, and place the shortcut there. Remove the shortcut and sign out to stop automatic launch.
+Run the shortcut once. To start the watcher at sign-in, press **Win + R**, enter `shell:startup` and place the shortcut there. The watcher stays in the background. Remove the shortcut and sign out to stop automatic launch.
 
-## If a reading is missing
+### Mac setup
 
-- A dash means no value was returned. A weekly reading of **0%** means the allowance is exhausted. A short-term limit is never substituted for the weekly limit.
-- For Codex, check that you are signed in and that the local Codex client supports account rate limits. Some accounts may not return a weekly window.
-- For Antigravity, use the desktop app in its default per-user installation, not the IDE. Changes to the app's labels or layout may affect detection.
+Use the Codex app in Applications or a signed-in Codex CLI in a standard installation directory such as `/opt/homebrew/bin` or `/usr/local/bin`. Only the Antigravity provider needs **System Settings → Privacy & Security → Accessibility**. Select that provider to request access, then reopen the usage view. Detection depends on the labels Antigravity exposes to macOS.
 
-## Local data and removal
+Enable **Follow app windows** to show the panel while a supported app is running. The menu bar icon stays available when the panel is hidden. To start the widget at sign-in, add it to Login Items in System Settings.
 
-Codex reads use the local Codex app server and your existing sign-in. Antigravity readings use Windows accessibility controls. The widget saves window position, pin state and provider preference in `%LOCALAPPDATA%\CodexUsageWidget\widget.txt`.
+The Mac build is tested in GitHub Actions using sample data, two local app-server requests and six AppKit renders. Live sign-in and Antigravity access have not been verified on an end user's Mac.
 
-To remove the widget, stop the watcher if enabled, exit the widget and delete the extracted folder. You can also delete the settings file above to clear your preferences.
+## Verify and remove
 
-This is an independent utility. It is not affiliated with or endorsed by OpenAI or Google.
+Compare your download with [SHA256SUMS.txt](https://github.com/zpl379852428-spec/codex-usage-widget/releases/download/v1.8.0/SHA256SUMS.txt). Run the appropriate command from the download directory.
 
-## Verify the download
-
-Run this command in PowerShell from the download folder and compare the result with the SHA-256 value below.
+**Windows PowerShell**
 
 ```powershell
-Get-FileHash .\CodexUsageWidget-v1.7.0-Windows.zip -Algorithm SHA256
+Get-FileHash .\CodexUsageWidget-v1.8.0-Windows.zip -Algorithm SHA256
 ```
 
-```text
-144d298299ae1aabf7b5b7efbbfaa32a024ddc0984b1aafb724b35ca7a93ab15
+**macOS Terminal**
+
+```sh
+shasum -a 256 CodexUsageWidget-v1.8.0-macOS.zip
 ```
+
+To uninstall, remove any startup shortcut or login item, quit the widget and remove the extracted app. Windows preferences are in `%LOCALAPPDATA%\CodexUsageWidget\widget.txt`. macOS uses standard app preferences.
+
+## Build the Mac app
+
+On macOS with Xcode installed, run `bash macos/build.sh` from the repository root. It builds both architectures, runs the checks, signs the bundle locally and writes the ZIP to `dist/`. Windows is distributed as a binary.
+
+Independent utility. Not affiliated with or endorsed by OpenAI or Google.
