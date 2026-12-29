@@ -1,0 +1,41 @@
+name: Publish tested v1.9.0 packages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-1.9.yml']
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the pinned universal build and Windows package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/18131408765/zip > mac-build.zip
+          echo "aeb56f2094f24d9963f1061c7c36402804d7a2c4fede46d4c14860768bac6a3b  mac-build.zip" | sha256sum -c -
+          unzip mac-build.zip CodexUsageWidget-v1.9.0-macOS.zip -d dist
+          cp downloads/CodexUsageWidget-v1.9.0-Windows.zip dist/
+          sha256sum -c release/windows-v1.9.0.sha256
+          cd dist
+          unzip -t CodexUsageWidget-v1.9.0-Windows.zip
+          unzip -t CodexUsageWidget-v1.9.0-macOS.zip
+          sha256sum *.zip > SHA256SUMS.txt
+      - name: Publish release at the current main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if gh release view v1.9.0 >/dev/null 2>&1; then exit 0; fi
+          gh release create v1.9.0 --target "$GITHUB_SHA" --title "Codex Usage Widget v1.9.0 for Windows and macOS" --notes-file release/v1.9.0.md dist/*.zip dist/SHA256SUMS.txt
