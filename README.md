@@ -4,6 +4,16 @@ A compact Windows desktop widget for checking your remaining weekly Codex allowa
 
 **[Download v1.7.0 for Windows (ZIP)](https://github.com/zpl379852428-spec/codex-usage-widget/raw/refs/heads/main/downloads/CodexUsageWidget-v1.7.0-Windows.zip)** · [Release notes](https://github.com/zpl379852428-spec/codex-usage-widget/releases/tag/v1.7.0)
 
+<p align="center">
+  <img src="assets/codex-68.png" width="28%" alt="Codex widget with a green ring and 68% of the weekly quota remaining">
+  <img src="assets/codex-20.png" width="28%" alt="Codex widget with an amber ring and 20% remaining">
+  <img src="assets/codex-07.png" width="28%" alt="Codex widget with a red ring and 7% remaining">
+</p>
+
+<p align="center">
+  <em>Sample readings in the Simplified Chinese interface. The ring turns amber at 25% remaining and red at 10%.</em>
+</p>
+
 The ZIP contains `CodexUsageWidget.exe` and an English quick-start guide. The executable is unsigned. This repository distributes the Windows application and documentation. Use the download link above for the ready-to-run package.
 
 ## Getting started
