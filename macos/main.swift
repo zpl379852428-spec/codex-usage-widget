@@ -518,6 +518,14 @@ func check() throws {
     precondition(plus.automaticDual && plus.short == 9 && plus.weekly == 68)
     let partial = try codexReading(["rateLimits":["planType":"plus","primary":data["secondary"]!]])
     precondition(partial.automaticDual && partial.short == nil && partial.weekly == 68)
+    let exhausted = try codexReading(["rateLimits":["planType":"PLUS",
+        "primary":["windowDurationMins":300,"usedPercent":100,"resetsAt":1800000001],
+        "secondary":data["secondary"]!]])
+    precondition(exhausted.automaticDual && exhausted.short == 0 && exhausted.weekly == 68)
+    precondition(exhausted.shortReset?.timeIntervalSince1970 == 1800000001)
+    let variant = try codexReading(["rateLimits":["planType":"pro_lite","primary":data["primary"]!,
+                                                 "secondary":data["secondary"]!]])
+    precondition(!variant.automaticDual && variant.short == 9)
     precondition(sample.weekly == 68 && sample.reset != nil)
     let only = try codexReading(["rateLimits":["primary":["usedPercent":0,"windowDurationMins":10080]]])
     precondition(only.weekly == 100)
