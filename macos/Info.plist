@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleExecutable</key><string>UsageWidget</string>
+<key>CFBundleIdentifier</key><string>io.github.zpl379852428-spec.codexusage</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>CFBundleName</key><string>Codex Usage Widget</string>
+<key>CFBundleDisplayName</key><string>Codex Usage Widget</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>180</string>
+<key>CFBundleShortVersionString</key><string>1.8.0</string>
+<key>CFBundleIconFile</key><string>Widget</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>LSUIElement</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSAccessibilityUsageDescription</key><string>Read visible quota labels in Antigravity Desktop when you select that provider.</string>
+</dict>
+</plist>
